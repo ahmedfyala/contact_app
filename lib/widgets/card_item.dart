@@ -1,15 +1,15 @@
+import 'package:contact_app/model/contact_model.dart';
 import 'package:flutter/material.dart';
 
 import '../core/colors.dart';
 
 class CardItem extends StatelessWidget {
-  const CardItem({super.key});
-
+  CardItem({super.key, required this.contact, this.onDelete});
+  final ContactModel contact;
+  void Function()? onDelete;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 177,
-      height: 300,
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(22),
@@ -22,10 +22,7 @@ class CardItem extends StatelessWidget {
                 AspectRatio(
                   aspectRatio: 1 / 1,
                   child: ClipRRect(
-                    child: Image.asset(
-                      "assets/images/8222b62364d257bf8875273f0e6ef627f59451e3.jpg",
-                      fit: BoxFit.cover,
-                    ),
+                    child: Image.file(contact.imageFile!, fit: BoxFit.cover),
                     borderRadius: BorderRadiusGeometry.only(
                       topLeft: Radius.circular(22),
                       topRight: Radius.circular(22),
@@ -41,7 +38,7 @@ class CardItem extends StatelessWidget {
                       color: AppColors.secoundColor,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Text("Leo messsi"),
+                    child: Text(contact.name),
                   ),
                 ),
               ],
@@ -54,14 +51,14 @@ class CardItem extends StatelessWidget {
                     children: [
                       Icon(Icons.mail),
                       SizedBox(width: 10),
-                      Text("aaa@gmail.com"),
+                      Text(contact.email),
                     ],
                   ),
                   Row(
                     children: [
                       Icon(Icons.phone),
                       SizedBox(width: 10),
-                      Text("aaa@gmail.com"),
+                      Text(contact.phoneNumber),
                     ],
                   ),
                   SizedBox(height: 10),
@@ -72,7 +69,9 @@ class CardItem extends StatelessWidget {
                       ),
                       backgroundColor: Colors.red,
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      onDelete!();
+                    },
                     child: Center(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
